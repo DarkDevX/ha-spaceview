@@ -48,6 +48,18 @@ def _wall_profile_point(value: object) -> list[float]:
 _WALL_PROFILE_POINT = _wall_profile_point
 _WALL_PROFILE = vol.All([_WALL_PROFILE_POINT], vol.Length(min=2, max=200))
 
+
+def _check_wall_profile_offsets(profile: list[list[float]], start: list[float], end: list[float], segment: str) -> None:
+    if profile[0][0] != 0:
+        raise vol.Invalid("wall profile must start at offset 0")
+    if any(right[0] <= left[0] for left, right in pairwise(profile)):
+        raise vol.Invalid("wall profile offsets must strictly increase")
+    length = math.hypot(end[0] - start[0], end[1] - start[1])
+    difference = abs(profile[-1][0] - length)
+    if difference > 1e-4 and not math.isclose(difference, 1e-4, rel_tol=1e-9):
+        raise vol.Invalid(f"wall profile end offset must match the {segment} length")
+
+
 _SENSOR_REF = vol.Any(None, vol.All(str, vol.Length(max=255)))
 
 # what a module keeps on an item of the plan, by the module's id (plain JSON the module reads itself)
@@ -163,18 +175,8 @@ def _check_room_wall_profiles(value: dict) -> dict:
     if len(profiles) != len(points):
         raise vol.Invalid("wall_profiles must have one entry per room edge")
     for edge, profile in enumerate(profiles):
-        if profile is None:
-            continue
-        if profile[0][0] != 0:
-            raise vol.Invalid("wall profile must start at offset 0")
-        if any(right[0] <= left[0] for left, right in pairwise(profile)):
-            raise vol.Invalid("wall profile offsets must strictly increase")
-        start = points[edge]
-        end = points[(edge + 1) % len(points)]
-        length = math.hypot(end[0] - start[0], end[1] - start[1])
-        difference = abs(profile[-1][0] - length)
-        if difference > 1e-4 and not math.isclose(difference, 1e-4, rel_tol=1e-9):
-            raise vol.Invalid("wall profile end offset must match the room edge length")
+        if profile is not None:
+            _check_wall_profile_offsets(profile, points[edge], points[(edge + 1) % len(points)], "room edge")
     return value
 
 
@@ -850,14 +852,7 @@ _FREE_WALL_SCHEMA = vol.Schema(
 def _check_free_wall_profile(value: dict) -> dict:
     profile = value.get("wall_profile")
     if profile is not None:
-        if profile[0][0] != 0:
-            raise vol.Invalid("wall profile must start at offset 0")
-        if any(right[0] <= left[0] for left, right in pairwise(profile)):
-            raise vol.Invalid("wall profile offsets must strictly increase")
-        length = math.hypot(value["b"][0] - value["a"][0], value["b"][1] - value["a"][1])
-        difference = abs(profile[-1][0] - length)
-        if difference > 1e-4 and not math.isclose(difference, 1e-4, rel_tol=1e-9):
-            raise vol.Invalid("wall profile end offset must match the free wall length")
+        _check_wall_profile_offsets(profile, value["a"], value["b"], "free wall")
     return value
 
 

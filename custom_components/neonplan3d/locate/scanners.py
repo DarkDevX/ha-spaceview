@@ -48,7 +48,12 @@ class ScanReader:
             source = scanner.source
             for address, (_device, adv) in scanner.discovered_devices_and_advertisement_data.items():
                 seen = stamps.get(address)
-                if seen is None or adv.rssi is None or adv.rssi <= -127:
+                if seen is None:
+                    last = bluetooth.async_last_service_info(hass, address, connectable=False)
+                    if last is None or last.source != source:
+                        continue
+                    seen, adv = last.time, last.advertisement
+                if seen is None or adv is None or adv.rssi is None or adv.rssi <= -127:
                     continue
                 key = (source, address)
                 if seen <= self._seen.get(key, 0.0):

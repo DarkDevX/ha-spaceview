@@ -61,6 +61,10 @@ _COMMUNITY_PACKS = {
     "ca01": ("Uwe", "nextfloor.ca01"),
     "perg01": ("Uwe", "nextfloor.perg01"),
     "nextfloor.sanitaer_vigour": ("huepfer13", "nextfloor.sanitaer_vigour"),
+    "davvarn.ikea_bedroom_office": ("Davvarn", "nextfloor.davvarn.ikea_bedroom_office"),
+    "davvarn.ikea_living_dining": ("Davvarn", "nextfloor.davvarn.ikea_living_dining"),
+    "davvarn.ikea_vitrines": ("Davvarn", "nextfloor.davvarn.ikea_vitrines"),
+    "hugo.shapes": ("Hugo", "nextfloor.hugo.shapes"),
 }
 
 
