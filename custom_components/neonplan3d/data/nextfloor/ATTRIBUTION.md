@@ -10,15 +10,27 @@ files contain 803 furniture models and are distributed under the MIT License.
 Two community packs were added from
 [therealMRBK/NextFloor-Plugins](https://github.com/therealMRBK/NextFloor-Plugins), commit
 `3f5fad638366c13c5c51fe771f1a7658ab008db7`: Carport (`ca01`, one model) and Pergola (`perg01`, two models),
-authored by Uwe. The repository states that shared community packs are MIT licensed. Their publisher attribution is
-retained, and their IDs are namespaced as `nextfloor.ca01` and `nextfloor.perg01` to avoid collisions with user packs.
-Together the 45 bundled files contain 806 furniture models; the full MIT license and copyright notices are in LICENSE.
+authored by Uwe. Their publisher attribution is retained, and their IDs are namespaced as `nextfloor.ca01` and
+`nextfloor.perg01` to avoid collisions with user packs.
 
-Space View adapts these static models to its validated pack schema. Geometry and compatible
-mount, light, vehicle, surface, and stair-opening metadata are retained. NextFloor-only controls
-and metadata, including live climate, pet, household, cover, switch-button, and uploaded-mesh
-behavior, are not implemented by this bundle. The community pack's unsupported flags are omitted during conversion.
-No plugin code or external GLB model files are included.
+Four static community packs were added from NextFloor-Plugins commit
+`0f2fc24822f408f21ae82655fcd9c4bca557316a`: IKEA Bedroom, Office, Kids & Outdoor
+(`davvarn.ikea_bedroom_office`, 26 models, author Davvarn; SHA-256
+`b44f7a4405d33a22991403a70c905b2417011b71522d9195c20d333f5de016ee`); IKEA Living Room, Storage & Dining
+(`davvarn.ikea_living_dining`, 34 models, author Davvarn; SHA-256
+`442514bd10b96db78d53a3dc242ce529817c56fd09aa8fa6c9ec563f9d8e92cc`); IKEA Display Cabinets & Vitrines
+(`davvarn.ikea_vitrines`, 22 models, author Davvarn; SHA-256
+`cc37b0dbfe5b1b47d2b19693b939d168384f7ad821aca0c9c8bd3c4b4923cecc`); and Shapes (`hugo.shapes`, 7 models,
+author Hugo; SHA-256 `680762d44b12408cace4dd39b33921e03045123d7212258466e69184dcf1aa9b`). The source repository states
+that shared community packs are MIT licensed. The source `LICENSE` is retained; pack authorship remains in the
+converted `publisher` metadata and all community IDs are namespaced. Together the 49 bundled files contain 895
+furniture models.
+
+Space View adapts these static models to its validated pack schema. Geometry, default part colors, and compatible
+mount, light, vehicle, surface, and stair-opening metadata are retained. NextFloor-only controls and metadata,
+including live climate, pet, household, cover movement, model color choices, switch buttons, uploaded meshes, and
+picture textures, are not implemented; unsupported flags are omitted during conversion. No plugin code or external
+GLB model files are included.
 
 The Realistic preview look also adapts the shader in NextFloor v0.31.4,
 commit a149d9dfb637d1c7cf6cf2752465fd33ca8010fc. Its six photo textures
