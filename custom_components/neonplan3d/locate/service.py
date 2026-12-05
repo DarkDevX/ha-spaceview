@@ -35,7 +35,11 @@ SAMPLE_EVERY = 2.0
 NEARBY_KEEP = 30.0
 MAX_SAMPLES_PER_ROOM = 120
 PUBLISH_EVERY = 15.0  # seconds: keep sensor last_seen current even in a stationary room
+DOOR_CLOSED_FOR = 30.0  # ignore a brief contact change while the door is actually passing through
 PRESENCE_CLASSES = {"motion", "occupancy", "presence"}
+OPEN_WORDS = {"open", "opened", "opening", "on", "offen", "offenstehend", "geöffnet", "auf"}
+CLOSED_WORDS = {"closed", "close", "shut", "off", "geschlossen", "zu"}
+UNKNOWN_WORDS = {"tilted", "tilt", "kippen", "gekippt", "unknown", "unavailable", "none", "unknown state"}
 # worn on the body: it tells where its person is (a phone may lie somewhere)
 WORN = re.compile(r"watch|uhr|band|ring|fit|garmin|wear", re.IGNORECASE)
 
@@ -64,6 +68,48 @@ def _clean_devices(devices: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
+def _clean_door_links(links: Any) -> list[dict[str, Any]]:
+    out = []
+    for link in (links if isinstance(links, list) else [])[:500]:
+        if not isinstance(link, dict):
+            continue
+        rooms = link.get("rooms")
+        if not isinstance(rooms, list) or len(rooms) != 2 or not all(isinstance(r, str) and r for r in rooms):
+            continue
+        if rooms[0] == rooms[1]:
+            continue
+        contacts = link.get("contacts")
+        contacts = (
+            [c[:255] for c in contacts if isinstance(c, str) and "." in c][:2] if isinstance(contacts, list) else []
+        )
+        out.append(
+            {
+                "rooms": [rooms[0][:64], rooms[1][:64]],
+                "contacts": contacts,
+                "invert": bool(link.get("invert")),
+            }
+        )
+    return out
+
+
+def contact_position(state: str, attributes: dict[str, Any] | None = None) -> str | None:
+    """Return open/closed for common binary and textual door contacts, or None when ambiguous."""
+    window_state = (attributes or {}).get("window_state")
+    for value in (window_state, state):
+        if not isinstance(value, str):
+            continue
+        value = value.strip().casefold()
+        if value in UNKNOWN_WORDS:
+            if value in {"tilted", "tilt", "kippen", "gekippt"}:
+                return None
+            continue
+        if value in OPEN_WORDS:
+            return "open"
+        if value in CLOSED_WORDS:
+            return "closed"
+    return None
+
+
 class LocateService:
     def __init__(self, hass: HomeAssistant) -> None:
         self.hass = hass
@@ -77,6 +123,7 @@ class LocateService:
         self._pooled: tuple[int, Fingerprints] | None = None
         self.rooms: list[dict[str, Any]] = []  # {id, name, floor, area_id}
         self.doors: list[tuple[str, str]] = []
+        self.door_links: list[dict[str, Any]] = []
         self.fingerprints: dict[str, Fingerprints] = {}
         self.state: dict[str, dict[str, Any]] = {}
         self.calibration: dict[str, Any] | None = None
@@ -87,6 +134,7 @@ class LocateService:
         self._unsub: Callable[[], None] | None = None
         self._unsub_sensors: Callable[[], None] | None = None
         self._sensor_rooms: dict[str, str | None] = {}
+        self._camera_sensors: dict[str, bool] = {}
         self._last_published = 0.0
         self._last_step = 0.0
         self._last_sample = 0.0
@@ -104,6 +152,7 @@ class LocateService:
         self.scanner_names = {str(k): str(v) for k, v in (data.get("scanner_names") or {}).items()}
         self.rooms = [r for r in data.get("rooms") or [] if isinstance(r, dict) and r.get("id")]
         self.doors = [(str(a), str(b)) for a, b in data.get("doors") or []]
+        self.door_links = _clean_door_links(data.get("door_links") or [])
         self.fingerprints = {
             dev: Fingerprints({room: [dict(v) for v in vs] for room, vs in rooms.items()})
             for dev, rooms in (data.get("fingerprints") or {}).items()
@@ -122,6 +171,7 @@ class LocateService:
             "scanner_names": self.scanner_names,
             "rooms": self.rooms,
             "doors": [list(d) for d in self.doors],
+            "door_links": self.door_links,
             "fingerprints": {
                 dev: {
                     room: [{s: round(v, 1) for s, v in vec.items()} for vec in vecs]
@@ -138,11 +188,15 @@ class LocateService:
     def _rebuild(self) -> None:
         self._identity = Identity(self.devices)
         self._sensor_rooms = {}
+        self._camera_sensors = {}
         room_ids = [r["id"] for r in self.rooms]
         self._trackers = {
             d["id"]: RoomTracker(room_ids, self.doors, AWAY_AFTER if d.get("person") else THING_AWAY_AFTER)
             for d in self.devices
         }
+        closed = self.closed_ways(time.time())
+        for tracker in self._trackers.values():
+            tracker.closed = closed
         self.state = {k: v for k, v in self.state.items() if k in self._trackers}
 
     # ------------------------------------------------------------------ config
@@ -170,6 +224,8 @@ class LocateService:
             ]
         if "doors" in changes:
             self.doors = [(str(a), str(b)) for a, b in changes["doors"]]
+        if "door_links" in changes:
+            self.door_links = _clean_door_links(changes["door_links"])
         if "admins_only" in changes:
             self.admins_only = bool(changes["admins_only"])
         if "fly" in changes:
@@ -204,6 +260,11 @@ class LocateService:
         if rooms == self.rooms and pairs == self.doors:
             return
         topology_changed = ids != {r["id"] for r in self.rooms} or pairs != self.doors
+        if pairs != self.doors:
+            # Opening-to-contact links describe the old plan and must not close a newly changed passage.
+            self.door_links = []
+        else:
+            self.door_links = [link for link in self.door_links if link["rooms"][0] in ids and link["rooms"][1] in ids]
         self.rooms, self.doors = rooms, pairs
         self._sensor_rooms = {}
         for fp in self.fingerprints.values():
@@ -246,6 +307,7 @@ class LocateService:
             "fly": self.fly,
             "devices": self.devices,
             "scanner_rooms": self.scanner_rooms,
+            "door_links": self.door_links,
             "scanners": self._scanners(),
             "bluetooth": self._bluetooth(),
             "private_ble": private,
@@ -335,22 +397,74 @@ class LocateService:
         self._sensor_rooms[entity_id] = room
         return room
 
+    def _contact_closed(self, entity_id: str, invert: bool, now: float) -> bool:
+        state = self.hass.states.get(entity_id)
+        if state is None:
+            return False
+        position = contact_position(state.state, dict(state.attributes))
+        if position is None:
+            return False
+        if invert:
+            position = "open" if position == "closed" else "closed"
+        return position == "closed" and now - state.last_changed.timestamp() >= DOOR_CLOSED_FOR
+
+    def closed_ways(self, now: float | None = None) -> set[frozenset[str]]:
+        """Room pairs are closed only when every opening has a contact and each contact stayed shut."""
+        now = time.time() if now is None else now
+        pairs: dict[frozenset[str], bool] = {}
+        for link in self.door_links:
+            pair = frozenset(link["rooms"])
+            contacts = link["contacts"]
+            this_opening_closed = bool(contacts) and all(
+                self._contact_closed(entity_id, link["invert"], now) for entity_id in contacts
+            )
+            pairs[pair] = pairs.get(pair, True) and this_opening_closed
+        return {pair for pair, closed in pairs.items() if closed}
+
+    @callback
+    def _update_context(self, now: float) -> None:
+        closed = self.closed_ways(now)
+        for tracker in self._trackers.values():
+            tracker.closed = closed
+
+    def _camera_motion(self, entity_id: str) -> bool:
+        """Motion sensors of cameras are unreliable for room changes; camera occupancy still provides presence."""
+        if entity_id in self._camera_sensors:
+            return self._camera_sensors[entity_id]
+        registry = er.async_get(self.hass)
+        entry = registry.async_get(entity_id)
+        self._camera_sensors[entity_id] = bool(
+            entry
+            and entry.device_id
+            and any(e.domain == "camera" for e in er.async_entries_for_device(registry, entry.device_id))
+        )
+        return self._camera_sensors[entity_id]
+
     @callback
     def _presence_changed(self, event: Event[EventStateChangedData]) -> None:
         """A motion/presence sensor turned on: Bluetooth says who, the sensor says when (see RoomTracker.confirm)."""
         entity_id: str = event.data["entity_id"]
-        if not entity_id.startswith("binary_sensor."):
-            return
         new = event.data.get("new_state")
         old = event.data.get("old_state")
+        if new is None:
+            return
+        if any(entity_id in link["contacts"] for link in self.door_links):
+            now = time.time()
+            self._update_context(now)
+            self._estimate(now)
+        if not entity_id.startswith("binary_sensor."):
+            return
         if new is None or new.state != "on" or (old is not None and old.state == "on"):
             return
         if new.attributes.get("device_class") not in PRESENCE_CLASSES:
+            return
+        if new.attributes.get("device_class") == "motion" and self._camera_motion(entity_id):
             return
         room = self._sensor_room(entity_id)
         if room is None:
             return
         now = time.time()
+        self._update_context(now)
         # one sensor, one person: the device that finds the room most plausible moves (the others stay)
         for tracker in sorted(self._trackers.values(), key=lambda tr: -tr.belief.get(room, 0.0)):
             if tracker.shown == room:
@@ -449,6 +563,7 @@ class LocateService:
                 cal["count"][dev] = cal["count"].get(dev, 0) + 1
 
     def _estimate(self, now: float) -> None:
+        self._update_context(now)
         changed = False
         names = {r["id"]: r for r in self.rooms}
         for dev, tracker in self._trackers.items():
