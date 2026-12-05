@@ -40,6 +40,13 @@ def ws_locate_config(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         vol.Optional("scanner_rooms"): {str: vol.Any(None, str)},
         vol.Optional("rooms"): [dict],
         vol.Optional("doors"): [vol.All([_ID], vol.Length(min=2, max=2))],
+        vol.Optional("door_links"): [
+            {
+                vol.Required("rooms"): vol.All([_ID], vol.Length(min=2, max=2)),
+                vol.Required("contacts"): [vol.All(str, vol.Length(min=1, max=255))],
+                vol.Required("invert"): bool,
+            }
+        ],
     }
 )
 @websocket_api.require_admin
