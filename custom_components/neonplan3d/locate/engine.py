@@ -33,6 +33,7 @@ AWAY_AFTER = 120.0  # seconds without any reading: a person is no longer placed
 THING_AWAY_AFTER = 6 * 3600.0  # a thing (keys, a phone lying somewhere) keeps its last room much longer
 UNLEARNED_DISTANCE = 9.5  # dB: farther than this from every learned sample, the device is in a room not learned yet
 CONFIRM_PLAUSIBLE = 0.1  # belief a room needs for a presence sensor to move the device there
+CLOSED_DOOR_SHARE = 0.001  # of the usual neighbour move, through a door that stays closed
 
 
 Vector = dict[str, float]
@@ -133,6 +134,8 @@ class RoomTracker:
         self.last_seen: float | None = None
         self._candidate: str | None = None
         self._streak = 0
+        # Set by the service: room pairs whose every door has a contact that stays closed.
+        self.closed: set[frozenset[str]] = set()
 
     def add(self, t: float, scanner: str, rssi: float) -> None:
         self.readings.append((t, scanner, rssi))
@@ -163,7 +166,8 @@ class RoomTracker:
         if not near:
             return moving / max(len(self.rooms) - 1, 1)
         if dst in near:
-            return moving * NEIGHBOUR_SHARE / len(near)
+            share = moving * NEIGHBOUR_SHARE / len(near)
+            return share * CLOSED_DOOR_SHARE if frozenset((src, dst)) in self.closed else share
         return moving * (1.0 - NEIGHBOUR_SHARE) / max(len(self.rooms) - 1 - len(near), 1)
 
     def confirm(self, room: str, now: float) -> bool:
@@ -171,6 +175,8 @@ class RoomTracker:
         if room not in self.belief or room == self.shown or self.shown is None:
             return False
         if self.last_seen is None or now - self.last_seen > self.away_after:
+            return False
+        if frozenset((self.shown, room)) in self.closed:
             return False
         if self.belief[room] < CONFIRM_PLAUSIBLE and room not in self.neighbours.get(self.shown, set()):
             return False
