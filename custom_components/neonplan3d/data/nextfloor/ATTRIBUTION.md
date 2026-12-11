@@ -21,10 +21,17 @@ Four static community packs were added from NextFloor-Plugins commit
 `442514bd10b96db78d53a3dc242ce529817c56fd09aa8fa6c9ec563f9d8e92cc`); IKEA Display Cabinets & Vitrines
 (`davvarn.ikea_vitrines`, 22 models, author Davvarn; SHA-256
 `cc37b0dbfe5b1b47d2b19693b939d168384f7ad821aca0c9c8bd3c4b4923cecc`); and Shapes (`hugo.shapes`, 7 models,
-author Hugo; SHA-256 `680762d44b12408cace4dd39b33921e03045123d7212258466e69184dcf1aa9b`). The source repository states
-that shared community packs are MIT licensed. The source `LICENSE` is retained; pack authorship remains in the
-converted `publisher` metadata and all community IDs are namespaced. Together the 49 bundled files contain 895
-furniture models.
+author Hugo; SHA-256 `680762d44b12408cace4dd39b33921e03045123d7212258466e69184dcf1aa9b`). The source repository
+states that shared community packs are MIT licensed; its root license is retained as `NextFloor-Plugins-LICENSE`.
+Pack authorship remains in the converted `publisher` metadata and all community IDs are namespaced. These additions
+bring the total to 49 bundled files with 895 furniture models.
+
+One static community pack was added from NextFloor-Plugins commit
+`69801e24235c5d67e0c480007a062563b1b30871`: Badheizkörper elegant
+(`nextfloor.hugo.badheizkoerper`, one model, author and publisher Hugo, submitted by HugoMoeller, release 2; SHA-256
+`215f21f491b193e4800f59ceeeea25b1a83ca18462ad790728e433a397739496`). The converted publisher metadata preserves the
+original pack author.
+The Open Edition now contains 50 bundled files with 896 furniture models.
 
 Space View adapts these static models to its validated pack schema. Geometry, default part colors, and compatible
 mount, light, vehicle, surface, and stair-opening metadata are retained. NextFloor-only controls and metadata,
