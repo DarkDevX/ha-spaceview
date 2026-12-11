@@ -65,6 +65,7 @@ _COMMUNITY_PACKS = {
     "davvarn.ikea_living_dining": ("Davvarn", "nextfloor.davvarn.ikea_living_dining"),
     "davvarn.ikea_vitrines": ("Davvarn", "nextfloor.davvarn.ikea_vitrines"),
     "hugo.shapes": ("Hugo", "nextfloor.hugo.shapes"),
+    "badheizkoerper": ("Hugo", "nextfloor.hugo.badheizkoerper"),
 }
 
 
