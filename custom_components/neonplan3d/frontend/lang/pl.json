@@ -2487,5 +2487,16 @@
  "surround_pick": "Pokaż i ukryj domy",
  "surround_pick_hint": "Dotknij domu, aby go ukryć lub ponownie pokazać. Żółta przerywana linia = ukryty: Twój dom i budynki z mapy stojące na Twoim planie (np. garaż) NeonPlan ukrywa sam.",
  "surround_pick_hide": "Dotknij, aby ukryć",
- "surround_pick_show": "Ukryty – dotknij, aby pokazać"
+ "surround_pick_show": "Ukryty – dotknij, aby pokazać",
+ "roof_color": "Dach",
+ "floor_color": "Kolor podłogi",
+ "floor_color_shown": "Kolory podłóg widać tylko w przytulnych stylach – „3D obok” pokazuje teraz „Przytulny”. W widoku 3D: ⚙ → 🎨 Styl.",
+ "room_cleaning_suggest": "Sugestia: użyj {name} (przypisany do tego obszaru)",
+ "mirror_3d": "3D w osobnym oknie",
+ "mirror_3d_hint": "Otwiera widok 3D w osobnym oknie, np. na drugi ekran. Każda zmiana w planie pojawia się tam od razu; meble i urządzenia można tam też przeciągać i wybierać.",
+ "mirror_blocked": "Przeglądarka zablokowała nowe okno. Zezwól na wyskakujące okna dla Home Assistant i ponownie dotknij „3D w osobnym oknie”.",
+ "mirror_wait": "Czekam na edytor … W edytorze dotknij „3D w osobnym oknie”.",
+ "mirror_gone": "Edytor jest zamknięty. To okno pokazuje ostatni stan.",
+ "mirror_fullscreen": "Pełny ekran",
+ "mirror_fullscreen_hint": "Widok 3D wypełnia cały ekran (Esc kończy)"
 }

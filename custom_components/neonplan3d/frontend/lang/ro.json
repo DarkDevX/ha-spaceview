@@ -2487,5 +2487,16 @@
  "surround_pick": "Arată și ascunde case",
  "surround_pick_hint": "Atinge o casă ca să o ascunzi sau să o arăți din nou. Galben punctat = ascunsă: casa ta și clădirile hărții care stau pe planul tău (de exemplu un garaj) le ascunde NeonPlan singur.",
  "surround_pick_hide": "Atinge pentru a ascunde",
- "surround_pick_show": "Ascunsă – atinge pentru a arăta"
+ "surround_pick_show": "Ascunsă – atinge pentru a arăta",
+ "roof_color": "Acoperiș",
+ "floor_color": "Culoarea pardoselii",
+ "floor_color_shown": "Culorile pardoselii apar doar în stilurile primitoare – „3D alături” arată acum „Primitor”. În vizualizarea 3D: ⚙ → 🎨 Stil.",
+ "room_cleaning_suggest": "Sugestie: folosește {name} (asociat acestei zone)",
+ "mirror_3d": "3D în fereastră proprie",
+ "mirror_3d_hint": "Deschide vizualizarea 3D într-o fereastră proprie, de ex. pentru un al doilea ecran. Fiecare modificare din plan apare acolo imediat; mobila și dispozitivele pot fi trase și selectate și acolo.",
+ "mirror_blocked": "Browserul a blocat fereastra nouă. Permite ferestrele pop-up pentru Home Assistant și atinge din nou „3D în fereastră proprie”.",
+ "mirror_wait": "Se așteaptă editorul … În editor, atinge „3D în fereastră proprie”.",
+ "mirror_gone": "Editorul este închis. Această fereastră arată ultima stare.",
+ "mirror_fullscreen": "Ecran complet",
+ "mirror_fullscreen_hint": "Vizualizarea 3D umple tot ecranul (Esc închide)"
 }

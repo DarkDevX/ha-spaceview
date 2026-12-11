@@ -2487,5 +2487,16 @@
  "surround_pick": "显示和隐藏房屋",
  "surround_pick_hint": "点按一栋房子即可隐藏或重新显示。黄色虚线 = 已隐藏：你的房子以及地图上位于你平面图上的建筑（例如车库）会由 NeonPlan 自动隐藏。",
  "surround_pick_hide": "点按隐藏",
- "surround_pick_show": "已隐藏 – 点按显示"
+ "surround_pick_show": "已隐藏 – 点按显示",
+ "roof_color": "屋顶",
+ "floor_color": "地面颜色",
+ "floor_color_shown": "地面颜色只在温馨风格中显示——“旁边的 3D”现在显示“温馨”。在 3D 视图中：⚙ → 🎨 风格。",
+ "room_cleaning_suggest": "建议：使用 {name}（已关联到此区域）",
+ "mirror_3d": "在独立窗口中显示 3D",
+ "mirror_3d_hint": "在独立窗口中打开 3D 视图，例如用于第二个屏幕。平面图中的每项更改都会立即显示在那里；也可以在那里拖动和选择家具与设备。",
+ "mirror_blocked": "浏览器阻止了新窗口。请允许 Home Assistant 弹出窗口，然后再次点按“在独立窗口中显示 3D”。",
+ "mirror_wait": "正在等待编辑器 … 请在编辑器中点按“在独立窗口中显示 3D”。",
+ "mirror_gone": "编辑器已关闭。此窗口显示最后的状态。",
+ "mirror_fullscreen": "全屏",
+ "mirror_fullscreen_hint": "3D 视图铺满整个屏幕（按 Esc 退出）"
 }

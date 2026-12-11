@@ -2487,5 +2487,16 @@
  "surround_pick": "Prikaži in skrij hiše",
  "surround_pick_hint": "Tapni hišo, da jo skriješ ali znova prikažeš. Rumeno črtkano = skrito: tvojo hišo in stavbe z zemljevida, ki stojijo na tvojem načrtu (npr. garažo), NeonPlan skrije sam.",
  "surround_pick_hide": "Tapni za skritje",
- "surround_pick_show": "Skrito – tapni za prikaz"
+ "surround_pick_show": "Skrito – tapni za prikaz",
+ "roof_color": "Streha",
+ "floor_color": "Barva tal",
+ "floor_color_shown": "Barve tal so vidne le v domačnih slogih – »3D ob strani« zdaj kaže »Domačen«. V 3D pogledu: ⚙ → 🎨 Slog.",
+ "room_cleaning_suggest": "Predlog: uporabi {name} (dodeljen temu območju)",
+ "mirror_3d": "3D v lastnem oknu",
+ "mirror_3d_hint": "Odpre 3D-pogled v lastnem oknu, npr. za drugi zaslon. Vsaka sprememba v načrtu se tam takoj pokaže; pohištvo in naprave lahko tudi tam vlečete in izbirate.",
+ "mirror_blocked": "Brskalnik je blokiral novo okno. Dovolite pojavna okna za Home Assistant in znova tapnite »3D v lastnem oknu«.",
+ "mirror_wait": "Čakam na urejevalnik … V urejevalniku tapnite »3D v lastnem oknu«.",
+ "mirror_gone": "Urejevalnik je zaprt. To okno kaže zadnje stanje.",
+ "mirror_fullscreen": "Celoten zaslon",
+ "mirror_fullscreen_hint": "3D-pogled zapolni celoten zaslon (Esc konča)"
 }

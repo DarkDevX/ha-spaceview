@@ -2487,5 +2487,16 @@
  "surround_pick": "Házak megjelenítése és elrejtése",
  "surround_pick_hint": "Koppints egy házra, hogy elrejtsd vagy újra megjelenítsd. Sárga szaggatott = elrejtve: a házadat és a térkép olyan épületeit, amelyek a tervedre esnek (pl. egy garázs), a NeonPlan magától elrejti.",
  "surround_pick_hide": "Koppints az elrejtéshez",
- "surround_pick_show": "Elrejtve – koppints a megjelenítéshez"
+ "surround_pick_show": "Elrejtve – koppints a megjelenítéshez",
+ "roof_color": "Tető",
+ "floor_color": "Padló színe",
+ "floor_color_shown": "A padlószínek csak az otthonos stílusokban látszanak – a „3D mellette” most „Otthonos” stílust mutat. A 3D nézetben: ⚙ → 🎨 Stílus.",
+ "room_cleaning_suggest": "Javaslat: {name} használata (ehhez a területhez rendelve)",
+ "mirror_3d": "3D külön ablakban",
+ "mirror_3d_hint": "Külön ablakban nyitja meg a 3D nézetet, pl. egy második képernyőhöz. Az alaprajz minden változása azonnal megjelenik ott; a bútorok és eszközök ott is húzhatók és kiválaszthatók.",
+ "mirror_blocked": "A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat a Home Assistant számára, és koppints újra erre: „3D külön ablakban”.",
+ "mirror_wait": "Várakozás a szerkesztőre … A szerkesztőben koppints erre: „3D külön ablakban”.",
+ "mirror_gone": "A szerkesztő bezárult. Ez az ablak az utolsó állapotot mutatja.",
+ "mirror_fullscreen": "Teljes képernyő",
+ "mirror_fullscreen_hint": "A 3D nézet kitölti az egész képernyőt (Esc kilép)"
 }
