@@ -2487,5 +2487,16 @@
  "surround_pick": "Huizen tonen en verbergen",
  "surround_pick_hint": "Tik op een huis om het te verbergen of weer te tonen. Geel gestreept = verborgen: je eigen huis en gebouwen van de kaart die op je plattegrond staan (een garage bijvoorbeeld) verbergt NeonPlan zelf.",
  "surround_pick_hide": "Tik om te verbergen",
- "surround_pick_show": "Verborgen – tik om te tonen"
+ "surround_pick_show": "Verborgen – tik om te tonen",
+ "roof_color": "Dak",
+ "floor_color": "Vloerkleur",
+ "floor_color_shown": "Vloerkleuren zie je alleen in de huiselijke stijlen – „3D ernaast” toont nu „Huiselijk”. In de 3D-weergave: ⚙ → 🎨 Stijl.",
+ "room_cleaning_suggest": "Voorstel: {name} gebruiken (gekoppeld aan deze ruimte)",
+ "mirror_3d": "3D in eigen venster",
+ "mirror_3d_hint": "Opent de 3D-weergave in een eigen venster, bijv. voor een tweede scherm. Elke wijziging in het plan verschijnt daar meteen; meubels en apparaten kun je daar ook slepen en kiezen.",
+ "mirror_blocked": "De browser heeft het nieuwe venster geblokkeerd. Sta pop-ups toe voor Home Assistant en tik nogmaals op „3D in eigen venster”.",
+ "mirror_wait": "Wachten op de editor … Tik in de editor op „3D in eigen venster”.",
+ "mirror_gone": "De editor is gesloten. Dit venster toont de laatste stand.",
+ "mirror_fullscreen": "Volledig scherm",
+ "mirror_fullscreen_hint": "De 3D-weergave vult het hele scherm (Esc beëindigt dit)"
 }

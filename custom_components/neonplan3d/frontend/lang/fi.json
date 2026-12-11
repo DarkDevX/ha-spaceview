@@ -2487,5 +2487,16 @@
  "surround_pick": "Näytä ja piilota taloja",
  "surround_pick_hint": "Napauta taloa piilottaaksesi sen tai näyttääksesi sen taas. Keltainen katkoviiva = piilotettu: NeonPlan piilottaa itse talosi ja kartan rakennukset, jotka ovat pohjapiirroksesi päällä (esim. autotalli).",
  "surround_pick_hide": "Napauta piilottaaksesi",
- "surround_pick_show": "Piilotettu – napauta näyttääksesi"
+ "surround_pick_show": "Piilotettu – napauta näyttääksesi",
+ "roof_color": "Katto",
+ "floor_color": "Lattian väri",
+ "floor_color_shown": "Lattiavärit näkyvät vain kodikkaissa tyyleissä – ”3D vieressä” näyttää nyt ”Kodikas”. 3D-näkymässä: ⚙ → 🎨 Tyyli.",
+ "room_cleaning_suggest": "Ehdotus: käytä laitetta {name} (liitetty tähän alueeseen)",
+ "mirror_3d": "3D omassa ikkunassa",
+ "mirror_3d_hint": "Avaa 3D-näkymän omaan ikkunaansa, esim. toista näyttöä varten. Jokainen pohjapiirroksen muutos näkyy siellä heti; huonekaluja ja laitteita voi myös vetää ja valita siellä.",
+ "mirror_blocked": "Selain esti uuden ikkunan. Salli ponnahdusikkunat Home Assistantille ja napauta uudelleen ”3D omassa ikkunassa”.",
+ "mirror_wait": "Odotetaan editoria … Napauta editorissa ”3D omassa ikkunassa”.",
+ "mirror_gone": "Editori on suljettu. Tämä ikkuna näyttää viimeisimmän tilan.",
+ "mirror_fullscreen": "Koko näyttö",
+ "mirror_fullscreen_hint": "3D-näkymä täyttää koko näytön (Esc lopettaa)"
 }

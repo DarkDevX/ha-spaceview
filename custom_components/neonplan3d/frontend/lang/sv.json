@@ -2487,5 +2487,16 @@
  "surround_pick": "Visa och dölj hus",
  "surround_pick_hint": "Tryck på ett hus för att dölja det eller visa det igen. Gul streckad = dold: NeonPlan döljer själv ditt hus och kartans byggnader som står på din planritning (till exempel ett garage).",
  "surround_pick_hide": "Tryck för att dölja",
- "surround_pick_show": "Dold – tryck för att visa"
+ "surround_pick_show": "Dold – tryck för att visa",
+ "roof_color": "Tak",
+ "floor_color": "Golvfärg",
+ "floor_color_shown": "Golvfärger syns bara i de ombonade stilarna – ”3D bredvid” visar nu ”Ombonad”. I 3D-vyn: ⚙ → 🎨 Stil.",
+ "room_cleaning_suggest": "Förslag: använd {name} (kopplad till detta område)",
+ "mirror_3d": "3D i eget fönster",
+ "mirror_3d_hint": "Öppnar 3D-vyn i ett eget fönster, t.ex. för en andra skärm. Varje ändring i planen syns där direkt; möbler och enheter kan även dras och väljas där.",
+ "mirror_blocked": "Webbläsaren blockerade det nya fönstret. Tillåt popup-fönster för Home Assistant och tryck på ”3D i eget fönster” igen.",
+ "mirror_wait": "Väntar på redigeraren … Tryck på ”3D i eget fönster” i redigeraren.",
+ "mirror_gone": "Redigeraren är stängd. Det här fönstret visar det senaste läget.",
+ "mirror_fullscreen": "Helskärm",
+ "mirror_fullscreen_hint": "3D-vyn fyller hela skärmen (Esc avslutar)"
 }

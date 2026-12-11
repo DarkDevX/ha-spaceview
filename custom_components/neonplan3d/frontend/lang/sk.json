@@ -2487,5 +2487,16 @@
  "surround_pick": "Zobraziť a skryť domy",
  "surround_pick_hint": "Ťuknutím na dom ho skryješ alebo znova zobrazíš. Žltá prerušovaná = skryté: tvoj dom a budovy z mapy, ktoré stoja na tvojom pláne (napríklad garáž), skrýva NeonPlan sám.",
  "surround_pick_hide": "Ťuknutím skryť",
- "surround_pick_show": "Skryté – ťuknutím zobraziť"
+ "surround_pick_show": "Skryté – ťuknutím zobraziť",
+ "roof_color": "Strecha",
+ "floor_color": "Farba podlahy",
+ "floor_color_shown": "Farby podláh vidno len v útulných štýloch – „3D vedľa“ teraz ukazuje „Útulný“. V 3D zobrazení: ⚙ → 🎨 Štýl.",
+ "room_cleaning_suggest": "Návrh: použiť {name} (priradený k tejto oblasti)",
+ "mirror_3d": "3D vo vlastnom okne",
+ "mirror_3d_hint": "Otvorí 3D pohľad vo vlastnom okne, napr. pre druhú obrazovku. Každá zmena v pláne sa tam hneď prejaví; nábytok a zariadenia sa dajú aj tam ťahať a vyberať.",
+ "mirror_blocked": "Prehliadač zablokoval nové okno. Povoľte vyskakovacie okná pre Home Assistant a znova ťuknite na „3D vo vlastnom okne“.",
+ "mirror_wait": "Čakám na editor … V editore ťuknite na „3D vo vlastnom okne“.",
+ "mirror_gone": "Editor je zatvorený. Toto okno ukazuje posledný stav.",
+ "mirror_fullscreen": "Celá obrazovka",
+ "mirror_fullscreen_hint": "3D pohľad vyplní celú obrazovku (Esc ukončí)"
 }

@@ -2487,5 +2487,16 @@
  "surround_pick": "Vis og skjul huse",
  "surround_pick_hint": "Tryk på et hus for at skjule det eller vise det igen. Gul stiplet = skjult: NeonPlan skjuler selv dit hus og kortets bygninger, der står på din plan (f.eks. en garage).",
  "surround_pick_hide": "Tryk for at skjule",
- "surround_pick_show": "Skjult – tryk for at vise"
+ "surround_pick_show": "Skjult – tryk for at vise",
+ "roof_color": "Tag",
+ "floor_color": "Gulvfarve",
+ "floor_color_shown": "Gulvfarver vises kun i de hyggelige stile – »3D ved siden af« viser nu »Hyggelig«. I 3D-visningen: ⚙ → 🎨 Stil.",
+ "room_cleaning_suggest": "Forslag: brug {name} (knyttet til dette område)",
+ "mirror_3d": "3D i eget vindue",
+ "mirror_3d_hint": "Åbner 3D-visningen i et eget vindue, f.eks. til en anden skærm. Hver ændring i planen vises der med det samme; møbler og enheder kan også trækkes og vælges der.",
+ "mirror_blocked": "Browseren blokerede det nye vindue. Tillad pop op-vinduer for Home Assistant, og tryk igen på “3D i eget vindue”.",
+ "mirror_wait": "Venter på editoren … Tryk i editoren på “3D i eget vindue”.",
+ "mirror_gone": "Editoren er lukket. Dette vindue viser den seneste tilstand.",
+ "mirror_fullscreen": "Fuld skærm",
+ "mirror_fullscreen_hint": "3D-visningen fylder hele skærmen (Esc afslutter)"
 }

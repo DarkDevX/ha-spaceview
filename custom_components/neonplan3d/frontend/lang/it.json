@@ -2487,5 +2487,16 @@
  "surround_pick": "Mostra e nascondi case",
  "surround_pick_hint": "Tocca una casa per nasconderla o mostrarla di nuovo. Tratteggio giallo = nascosta: NeonPlan nasconde da sé la tua casa e gli edifici della mappa che stanno sulla tua planimetria (un garage, per esempio).",
  "surround_pick_hide": "Tocca per nascondere",
- "surround_pick_show": "Nascosta – tocca per mostrare"
+ "surround_pick_show": "Nascosta – tocca per mostrare",
+ "roof_color": "Tetto",
+ "floor_color": "Colore del pavimento",
+ "floor_color_shown": "I colori del pavimento si vedono solo negli stili accoglienti – «3D accanto» ora mostra «Accogliente». Nella vista 3D: ⚙ → 🎨 Stile.",
+ "room_cleaning_suggest": "Suggerimento: usa {name} (associato a quest'area)",
+ "mirror_3d": "3D in una finestra propria",
+ "mirror_3d_hint": "Apre la vista 3D in una finestra propria, ad es. per un secondo schermo. Ogni modifica alla planimetria compare lì subito; anche lì si possono trascinare e scegliere mobili e dispositivi.",
+ "mirror_blocked": "Il browser ha bloccato la nuova finestra. Consenti i pop-up per Home Assistant e tocca di nuovo «3D in una finestra propria».",
+ "mirror_wait": "In attesa dell'editor … Nell'editor tocca «3D in una finestra propria».",
+ "mirror_gone": "L'editor è chiuso. Questa finestra mostra l'ultimo stato.",
+ "mirror_fullscreen": "Schermo intero",
+ "mirror_fullscreen_hint": "La vista 3D riempie tutto lo schermo (Esc per uscire)"
 }
