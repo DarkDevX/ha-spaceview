@@ -106,6 +106,7 @@ def clean_client(raw: Mapping[str, Any]) -> dict[str, Any]:
     scale = raw.get("render_scale")
     raw_views = raw.get("views")
     views: Mapping[Any, Any] = raw_views if isinstance(raw_views, Mapping) else {}
+    fps_n = raw.get("fps_n")
     return {
         "device": device,
         "browser": _label(raw.get("browser")),
@@ -113,7 +114,7 @@ def clean_client(raw: Mapping[str, Any]) -> dict[str, Any]:
         "low_end": raw.get("low_end") if isinstance(raw.get("low_end"), bool) else None,
         "render_scale": round(float(scale), 2) if isinstance(scale, int | float) and 0 < scale <= 4 else None,
         "fps": round(float(fps), 1) if isinstance(fps, int | float) and 0 < fps <= 1000 else None,
-        "fps_n": int(raw.get("fps_n") or 0) if isinstance(raw.get("fps_n"), int) and raw["fps_n"] > 0 else 0,
+        "fps_n": int(fps_n) if isinstance(fps_n, int) and fps_n > 0 else 0,
         "gpu_tier": raw.get("gpu_tier") if raw.get("gpu_tier") in GPU_TIERS else None,
         "views": {
             k: int(v)
@@ -137,10 +138,15 @@ def merge_client(clients: list[dict[str, Any]], raw: Mapping[str, Any]) -> list[
     for field in ("low_end", "render_scale", "gpu_tier"):
         if new[field] is not None:
             match[field] = new[field]
-    if new["fps"] is not None and new["fps_n"]:
-        n_old = int(match.get("fps_n") or 0) if match.get("fps") is not None else 0
-        total = n_old + new["fps_n"]
-        match["fps"] = round(((match.get("fps") or 0) * n_old + new["fps"] * new["fps_n"]) / total, 1)
+    new_fps = new.get("fps")
+    new_fps_n = new.get("fps_n")
+    if isinstance(new_fps, int | float) and isinstance(new_fps_n, int) and new_fps_n > 0:
+        old_fps = match.get("fps")
+        old_fps_n = match.get("fps_n")
+        n_old = old_fps_n if isinstance(old_fps, int | float) and isinstance(old_fps_n, int) and old_fps_n > 0 else 0
+        old_fps_value = float(old_fps) if isinstance(old_fps, int | float) else 0.0
+        total = n_old + new_fps_n
+        match["fps"] = round((old_fps_value * n_old + float(new_fps) * new_fps_n) / total, 1)
         match["fps_n"] = total
     for view, count in new["views"].items():
         if view in match["views"] or len(match["views"]) < 20:

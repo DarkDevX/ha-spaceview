@@ -498,7 +498,13 @@ class LocateService:
         now = time.time()
         rows = [dict(v, address=a) for a, v in self.nearby.items() if now - v["t"] < NEARBY_KEEP]
         # beacons first (an Android phone among many strong lamps and plugs), then the strongest
-        rows.sort(key=lambda r: (r["ibeacon"] is None, -r["rssi"]))
+
+        def nearby_sort_key(row: dict[str, Any]) -> tuple[bool, float]:
+            rssi = row.get("rssi")
+            strength = float(rssi) if isinstance(rssi, int | float) else 0.0
+            return row["ibeacon"] is None, -strength
+
+        rows.sort(key=nearby_sort_key)
         return rows[:25]
 
     @callback
