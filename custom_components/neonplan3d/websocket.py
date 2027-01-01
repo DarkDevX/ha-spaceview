@@ -122,6 +122,7 @@ def async_register_commands(hass: HomeAssistant) -> None:
         ws_license_refresh,
         ws_backup_export,
         ws_backup_import,
+        ws_backup_import_part,
         ws_timetravel_history,
         ws_diagnostics_get,
         ws_diagnostics_set,
@@ -206,18 +207,48 @@ async def ws_save_building(
 
 # a plan sent in pieces: Home Assistant takes 4 MiB in one message, a large plan is more than that (#1482)
 SAVE_PART_MAX = 1_000_000  # characters in one piece
-SAVE_PARTS_MAX = 64
+SAVE_PARTS_MAX = 256
 _SAVE_PARTS = f"{DOMAIN}_save_parts"
 _UPLOAD_ID = vol.All(str, vol.Match(r"^[A-Za-z0-9_-]{1,40}$"))
+_PART: dict[str | vol.Marker, Any] = {
+    vol.Required("upload"): _UPLOAD_ID,
+    vol.Required("index"): vol.All(vol.Coerce(int), vol.Range(min=0, max=SAVE_PARTS_MAX - 1)),
+    vol.Required("total"): vol.All(vol.Coerce(int), vol.Range(min=1, max=SAVE_PARTS_MAX)),
+    vol.Required("chunk"): vol.All(str, vol.Length(max=SAVE_PART_MAX)),
+}
+
+
+def _take_part(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> str | None:
+    """Keep one ordered text piece and return the full text after the last piece."""
+    uploads: dict[int, dict[str, Any]] = hass.data.setdefault(_SAVE_PARTS, {})
+    key = id(connection)
+    held = uploads.get(key)
+    if msg["index"] == 0:
+        if len(uploads) > 4:
+            uploads.clear()
+        held = uploads[key] = {"upload": msg["upload"], "total": msg["total"], "chunks": []}
+    if (
+        held is None
+        or held["upload"] != msg["upload"]
+        or held["total"] != msg["total"]
+        or len(held["chunks"]) != msg["index"]
+        or msg["index"] >= msg["total"]
+    ):
+        uploads.pop(key, None)
+        connection.send_error(msg["id"], "upload_out_of_order", "The pieces did not arrive in order.")
+        return None
+    held["chunks"].append(msg["chunk"])
+    if len(held["chunks"]) < held["total"]:
+        connection.send_result(msg["id"], {"received": len(held["chunks"])})
+        return None
+    uploads.pop(key, None)
+    return "".join(held["chunks"])
 
 
 @websocket_api.websocket_command(
     {
         vol.Required("type"): "neonplan3d/building/save_part",
-        vol.Required("upload"): _UPLOAD_ID,
-        vol.Required("index"): vol.All(vol.Coerce(int), vol.Range(min=0, max=SAVE_PARTS_MAX - 1)),
-        vol.Required("total"): vol.All(vol.Coerce(int), vol.Range(min=1, max=SAVE_PARTS_MAX)),
-        vol.Required("chunk"): vol.All(str, vol.Length(max=SAVE_PART_MAX)),
+        **_PART,
         _PLAN: _PLAN_ID,
         vol.Optional("locate_doors"): [vol.All([vol.All(str, vol.Length(min=1, max=64))], vol.Length(min=2, max=2))],
         vol.Optional("base_revision"): vol.Coerce(int),
@@ -235,31 +266,10 @@ async def ws_save_building_part(
     """
     if (plan := _plan(hass, connection, msg)) is None:
         return
-    uploads: dict[int, dict[str, Any]] = hass.data.setdefault(_SAVE_PARTS, {})
-    key = id(connection)
-    held = uploads.get(key)
-    if msg["index"] == 0:
-        if len(uploads) > 4:
-            # connections that went away in the middle of an upload: their pieces are not kept for ever
-            uploads.clear()
-        held = uploads[key] = {"upload": msg["upload"], "total": msg["total"], "chunks": []}
-    if (
-        held is None
-        or held["upload"] != msg["upload"]
-        or held["total"] != msg["total"]
-        or len(held["chunks"]) != msg["index"]
-        or msg["index"] >= msg["total"]
-    ):
-        uploads.pop(key, None)
-        connection.send_error(msg["id"], "upload_out_of_order", "The pieces of the plan did not arrive in order.")
+    if (text := _take_part(hass, connection, msg)) is None:
         return
-    held["chunks"].append(msg["chunk"])
-    if len(held["chunks"]) < held["total"]:
-        connection.send_result(msg["id"], {"received": len(held["chunks"])})
-        return
-    uploads.pop(key, None)
     try:
-        building = BUILDING_SCHEMA(json.loads("".join(held["chunks"])))
+        building = BUILDING_SCHEMA(json.loads(text))
     except (ValueError, vol.Invalid) as err:
         connection.send_error(msg["id"], "invalid_format", f"The plan does not pass the check: {err}")
         return
@@ -779,18 +789,44 @@ def ws_backup_export(hass: HomeAssistant, connection: websocket_api.ActiveConnec
     )
 
 
-@websocket_api.websocket_command(
-    {
-        vol.Required("type"): "neonplan3d/backup/import",
-        vol.Required("building"): dict,
-        vol.Optional("packs", default=[]): [dict],
-        vol.Optional("main"): dict,
-        vol.Optional("plans"): [dict],
-    }
-)
+_BACKUP: dict[str | vol.Marker, Any] = {
+    vol.Required("building"): dict,
+    vol.Optional("packs", default=[]): [dict],
+    vol.Optional("main"): dict,
+    vol.Optional("plans"): [dict],
+}
+
+
+@websocket_api.websocket_command({vol.Required("type"): "neonplan3d/backup/import_part", **_PART})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_backup_import_part(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Restore a backup sent in pieces when its plans exceed one Home Assistant websocket message."""
+    if _data(hass, connection, msg) is None:
+        return
+    if (text := _take_part(hass, connection, msg)) is None:
+        return
+    try:
+        backup = vol.Schema(_BACKUP)(json.loads(text))
+    except (ValueError, vol.Invalid) as err:
+        connection.send_error(msg["id"], "invalid_format", f"The backup does not pass the check: {err}")
+        return
+    await _async_import_backup(hass, connection, {**backup, "id": msg["id"]})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "neonplan3d/backup/import", **_BACKUP})
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_backup_import(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Replace the plan and the packs from a backup."""
+    await _async_import_backup(hass, connection, msg)
+
+
+async def _async_import_backup(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
     """Replace the plan and packs from a backup, revalidating signed and local model packs.

@@ -33,6 +33,13 @@ One static community pack was added from NextFloor-Plugins commit
 original pack author.
 The Open Edition now contains 50 bundled files with 896 furniture models.
 
+One static community pack was added from NextFloor-Plugins commit
+`48856fda9a56b8a6b85bc03ffacdeb014ada9437`: Occupancy sensors (`nextfloor.aod.sensors`, 14 models, author Area
+Occupancy Detection, submitted by Hankanman, release 1; SHA-256
+`8583302abd6cecb68485995e9a6d18fda62377743a92ab88d38b0bf4f72deb56`). The source `aod.sensors` ID is namespaced
+to avoid collision with user packs. The existing NextFloor-Plugins MIT license covers community packs; the source
+publisher remains in the converted metadata. The Open Edition now contains 51 bundled files with 910 furniture models.
+
 Space View adapts these static models to its validated pack schema. Geometry, default part colors, and compatible
 mount, light, vehicle, surface, and stair-opening metadata are retained. NextFloor-only controls and metadata,
 including live climate, pet, household, cover movement, model color choices, switch buttons, uploaded meshes, and
