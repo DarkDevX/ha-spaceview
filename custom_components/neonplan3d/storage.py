@@ -12,7 +12,6 @@ where they stand on the property, the bin) is kept in the plans index. The image
 from __future__ import annotations
 
 import copy
-import inspect
 import logging
 import time
 from typing import Any
@@ -95,8 +94,14 @@ async def async_migrate_legacy_stores(hass: HomeAssistant) -> None:
 
 # newer Home Assistant turns a store's data into JSON in the event loop unless told otherwise; the background images
 # and the restore points can be megabytes, so they are serialised in the executor (older versions always did that)
+def _takes(func: Any, name: str) -> bool:
+    """Check a callable's declared parameters without evaluating its annotations."""
+    code = getattr(func, "__code__", None)
+    return code is not None and name in code.co_varnames[: code.co_argcount + code.co_kwonlyargcount]
+
+
 _OFF_LOOP: dict[str, Any] = {}
-if "serialize_in_event_loop" in inspect.signature(Store.__init__).parameters:
+if _takes(Store.__init__, "serialize_in_event_loop"):
     _OFF_LOOP["serialize_in_event_loop"] = False
 
 
